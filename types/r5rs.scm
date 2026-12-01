@@ -921,15 +921,15 @@ Unpredictable behavior can result if any of the symbols quasiquote, unquote, or 
   (tags pure)
   (desc . "Composition of cdr, cdr, cdr."))
  ((name . "eval")
-  (signature lambda (expr-or-def (environment environment-specifier)) *)
+  (signature lambda (expr-or-def (environment? environment-specifier)) *)
   (desc . "Evaluates expression in the specified environment and returns its value. Expression must be a valid Scheme expression represented as data, and environment-specifier must be a value returned by one of the three procedures described below. Implementations may extend eval to allow non-expression programs (definitions) as the first argument and to allow other values as environments, with the restriction that eval is not allowed to create new bindings in the environments associated with null-environment or scheme-report-environment."))
  ((name . "scheme-report-environment")
-  (signature lambda ((integer? version)) environment)
+  (signature lambda ((integer? version)) environment?)
   (desc . "Version must be the exact integer 5, corresponding to this revision of the Scheme report (the Revised5 Report on Scheme). Scheme-report-environment returns a specifier for an environment that is empty except for all bindings defined in this report that are either required or both optional and supported by the implementation.
 Other values of version can be used to specify environments matching past revisions of this report, but their support is not required. An implementation will signal an error if version is neither 5 nor another value supported by the implementation.
 The effect of assigning (through the use of eval) a variable bound in a scheme-report-environment (for example car) is unspecified. Thus the environments specified by scheme-report-environment may be immutable."))
  ((name . "null-environment")
-  (signature lambda ((integer? version)) environment)
+  (signature lambda ((integer? version)) environment?)
   (desc . "Version must be the exact integer 5, corresponding to this revision of the Scheme report (the Revised5 Report on Scheme).
 Null-environment returns a specifier for an environment that is empty except for the (syntactic) bindings for all syntactic keywords defined in this report that are either required or both optional and supported by the implementation."))
  ((name . "sqrt")

@@ -27,11 +27,11 @@
  ((name . "null-environment")
   (signature
    case-lambda
-   (((integer? n)) environment)
-   (((integer? n)) environment))
+   (((integer? n)) environment?)
+   (((integer? n)) environment?))
   (tags pure)
   (desc . "N must be the exact integer object 5. The null-environment procedure returns an environment specifier suitable for use with eval (see chapter 16) representing an environment that is empty except for the (syntactic) bindings for all keywords described in the previous revision of this report, including bindings for =>, ..., else, and _ that are the same as those in the (rnrs base (6)) library."))
  ((name . "scheme-report-environment")
-  (signature lambda ((integer? n)) environment)
+  (signature lambda ((integer? n)) environment?)
   (tags pure)
   (desc . "N must be the exact integer object 5. The scheme-report-environment procedure returns an environment specifier for an environment that is empty except for the bindings for the identifiers described in the previous revision of this report, omitting load, interaction-environment, transcript-on, transcript-off, and char-ready?. The variable bindings have as values the procedures of the same names described in this report, and the keyword bindings, including =>, ..., else, and _ are the same as those described in this report.")))
