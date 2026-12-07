@@ -4,9 +4,8 @@
    ()
    ((_ (name variables ...) body ...) procedure?)
    ((_ name expression)))
-  (desc . "(define-syntax rec
-  (syntax-rules ()
-    ((rec (NAME . VARIABLES) . BODY)
-     (letrec ( (NAME (lambda VARIABLES . BODY)) ) NAME))
-    ((rec NAME EXPRESSION)
-     (letrec ( (NAME EXPRESSION) ) NAME))))")))
+  (desc . "This allows the simple and non-imperative construction of self-referential expressions. The factorial function could be rewritten:
+
+(rec (F N)
+     (if (zero? N) 1
+       (* N (F (- N 1)))))")))
