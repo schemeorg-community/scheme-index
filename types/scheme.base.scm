@@ -588,7 +588,7 @@
  ((name . "read-error?")
   (signature lambda (obj) boolean?)
   (tags pure predicate)
-  (desc . "read-error?, file-error? Error type predicates. Returns #t if obj is an object raised by the read procedure or by the inability to open an input or output port on a file, respectively. Otherwise, it returns #f."))
+  (desc . "Error type predicate. Returns #t if obj is an object raised by the read procedure. Otherwise, it returns #f."))
  ((name . "read-line")
   (signature
    case-lambda
