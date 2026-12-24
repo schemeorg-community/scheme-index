@@ -1,8 +1,8 @@
 (((name . "make-parameter")
   (signature
    case-lambda
-   ((obj) procedure?)
-   ((obj (procedure? converter)) procedure?))
+   ((obj) parameter?)
+   ((obj (procedure? converter)) parameter?))
   (subsigs (converter (lambda (obj) *)))
   (tags pure)
   (desc . "Returns a newly allocated parameter object, which is a procedure that accepts zero arguments and returns the value associated with the parameter object. Initially, this value is the value of (converter init), or of init if the conversion procedure converter is not specified. The associated value can be temporarily changed using parameterize, which is described below. The effect of passing arguments to a parameter object is implementation-dependent."))
