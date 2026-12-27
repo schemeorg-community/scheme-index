@@ -23,7 +23,7 @@ Index file is a list of pairs - where `car` is a symbolic library name, and `cdr
 
 Alternatively, `cdr` might be a string, in which case it's treated as a file path.
 
-```
+``` scheme
 (
     ((scheme base) . "types/scheme.base.scm")
     ((scheme r5rs) . ((file . "types/r5rs.scm")
@@ -46,6 +46,28 @@ Group has following properties:
 | desc
 | A textual description applicable for entire group
 |===
+
+Example of a group
+
+``` scheme
+((group
+  ((name . "input-port?")
+   (signature lambda (obj) boolean?)
+   (tags pure predicate))
+  ((name . "output-port?")
+   (signature lambda (obj) boolean?)
+   (tags pure predicate))
+  ((name . "textual-port?")
+   (signature lambda (obj) boolean?)
+   (tags pure predicate))
+  ((name . "binary-port?")
+   (signature lambda (obj) boolean?)
+   (tags pure predicate))
+  ((name . "port?")
+   (signature lambda (obj) boolean?)
+   (tags pure predicate)))
+ (desc . "These procedures return #t if obj is an input port, output port, textual port, binary port, or any kind of port, respectively. Otherwise they return #f."))
+```
 
 Single identifier has following properties:
 
@@ -108,6 +130,26 @@ A return type can be one as parameter type described above, plus:
 
 * `(values <type> ...)` form when the function returns more than one value.
 
+Example signatures:
+
+``` scheme
+((name . "length+")
+ (signature
+  case-lambda
+  (((list? clist)) integer?)
+  (((circular-list? clist)) boolean?)))
+((name . "drop")
+ (signature
+  case-lambda
+  (((list? x) (integer? i)) list?)
+  (((circular-list? x) (integer? i)) circular-list?)
+  (((dotted-list? x) (integer? i)) *)))
+((name . "car+cdr")
+ (signature lambda ((pair? pair)) (values * *)))
+((name . "set-car!")
+ (signature lambda ((pair? pair) object) undefined))
+```
+
 === Syntax
 
 In case of syntax, the format is `(syntax-rules (<keyword> ...) (<pattern> <optional-return-type>) ...)`
@@ -121,6 +163,34 @@ A `<pattern>` is one of:
 
 If optional return type is provided, it describes the resultant type when syntax is used as an expression.
 As a hatch to rendering outside of parens, use `(_append )` form, which concatenates its arguments.
+
+Example signatures:
+
+``` scheme
+((name . "define")
+ (signature
+  syntax-rules
+  ()
+  ((_ variable expression))
+  ((_ (variable parameter1 ...) body))
+  ((_ (variable parameter1 ... . parameter) body))))
+((name . "letrec-syntax")
+ (signature syntax-rules () ((_ bindings body)))
+ (subsigs (bindings (pattern ((keyword transformer-spec) ...)))))
+((name . "lambda")
+ (signature syntax-rules () ((_ formals body) procedure?))
+ (subsigs
+  (formals
+   (pattern
+    (variable1 ...)
+    variable
+    (variable1 ... variable_n . variable_n+1)))))
+((name . "let-syntax")
+ (signature syntax-rules () ((_ bindings body)))
+ (subsigs
+  (bindings (pattern ((keyword transformer-spec) ...)))
+  (transformer-spec (value transformer-spec))))
+```
 
 === Value
 
