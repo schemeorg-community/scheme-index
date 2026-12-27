@@ -77,6 +77,8 @@ one of as described in `signature` section, as well as additionally:
 
 * `(vector <element>)` - describes a vector datastrucutre, where `<element>` has same format as function parameter definition.
 
+By convention, `return` names a subsignature of the return value. Useful if the returned value predicate is a `list?`, but might benefit from extra explanation in subsignature.
+
 | desc
 | Textual description.
 
