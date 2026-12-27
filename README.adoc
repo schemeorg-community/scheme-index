@@ -58,7 +58,7 @@ Single identifier has following properties:
 | The name of the function / syntax / value. The name doesn't have to be unique - in particular with procedures, definition is repeated for all possible invocation overloads with different parameter counts. Required.
 
 | signature
-| S-expr defining signature. The format depends on a type (function / syntax / value) being described; see <<_signature_syntax>>.
+| S-expr defining signature. The format depends on a type (function / syntax / value) being described; see <<signature-syntax>>.
 
 | tags
 | A list of symbols. Tags don't have inherent special treatment (ie., definition can make use of any tag it wants). 
@@ -94,7 +94,7 @@ A parameter `<type>` is either:
 
 * a predicate name (eg. `list?`)footnote:[The data is validated that a predicate follows convention and ends with an `?`; subject to change if an exception is discovered];
 
-* a known "faux type" (see <<_faux_types>>);
+* a known "faux type" (see <<faux-types>>);
 
 * a type union in the form of `(or <type> ...)` (eg. `(or list? number?)`). When using `or`, `#f` might be used as a type inside of it due to its common appearance as a "null" value.
 
