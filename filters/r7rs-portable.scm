@@ -192,6 +192,7 @@
  ((srfi 253) . #t)
  ((srfi 273) . #t)
  ((srfi 277) . #t)
+ ((srfi 278) . #t)
  ((srfi 282 environment) . #t)
  ((srfi 282 parameter) . #t)
 )

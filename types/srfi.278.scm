@@ -1,0 +1,96 @@
+(;; Miscellaneous procedures
+ ((name . "conjugate")
+  (signature lambda ((complex? z)) complex?)
+  (desc . "Returns the complex conjugate of the procedure."))
+ ((name . "round-away")
+  (signature lambda ((real? x)) integer?)
+  (desc . " Round x to an integer, with ties broken by returning the number greater in absolute value. Equivalent to the IEEE 754-2019 rounding mode roundTiesToAway."))
+ ;; Stricter numeric tower
+ ((name . "imaginary?")
+  (signature lambda (obj) boolean?)
+  (tags predicate)
+  (desc . "The procedure imaginary? is equivalent to
+(define (imaginary? obj)
+  (and (complex? obj)
+       (eqv? (real-part obj) 0)))"))
+ ((name . "real?")
+  (signature lambda (obj) boolean?)
+  (tags predicate)
+  (desc . "Returns #t iff obj is complex? and (eqv? 0 (imag-part obj)) is #t."))
+ ((name . "rational?")
+  (signature lambda (obj) boolean?)
+  (tags predicate)
+  (desc . "Returns #t iff obj is real? and there exist exact integers k1, k2 such that (= obj (/ k1 k2))."))
+ ((name . "integer?")
+  (signature lambda (obj) boolean?)
+  (tags predicate)
+  (desc . "Returns #t iff obj is rational? and (= 1 (denominator obj))."))
+ ;; Predicates related to order
+ ((name . "sign-negative?")
+  (signature lambda ((real? x)) boolean?)
+  ;; (tags predicate)?
+  (desc . "Returns #t if the number has a negative sign and #f otherwise."))
+ ((group
+   ((name . "ordered?")
+    (signature lambda ((real? x1) (real? x2)) boolean?))
+   ((name . "unordered?")
+    (signature lambda ((real? x1) (real? x2)) boolean?)))
+  (desc . "Determine if two real numbers are ordered. Two real numbers are ordered if neither is a NaN. If two numbers are not ordered, they are unordered."))
+ ((name . "!=")
+  (signature lambda ((complex? z1) (complex? z2) (complex? z3) ...) boolean?)
+  (desc . "Returns #t if there exist two arguments in the argument list that are not equal."))
+ ((group
+   ((name . "nonnegative?")
+    ;; (tags predicate)?
+    (signature lambda ((real? x)) boolean?))
+   ((name . "nonpositive?")
+    ;; (tags predicate)?
+    (signature lambda ((real? x)) boolean?))
+   ((name . "nonzero?")
+    ;; (tags predicate)?
+    (signature lambda ((real? x)) boolean?)))
+  (desc . "These procedures are predicates around zero. They return #t if the number x is an ordered number that is not negative, not positive, and not zero respectively."))
+ ;; Extensions to R7RS procedures
+ ((group
+   ((name . "exact-integer?")
+    (signature lambda (obj) boolean?))
+   ((name . "nan?")
+    (signature lambda (obj) boolean?)))
+  (desc . "These procedures are the same as their counterparts in the Reports, except that they return #f when passed an object that is not number?."))
+ ((name . "rationalize")
+  (signature case-lambda
+             (((real? x) (real? y)) rational?)
+             (((real? x) (real? delta-lower) (real? delta-upper)) rational?)
+             (((real? x) (real? delta-lower) (real? delta-upper) (boolean? lower-inclusive))
+              rational?)
+             (((real? x) (real? delta-lower) (real? delta-upper) (boolean? lower-inclusive) (boolean? upper-inclusive))
+              rational?))
+  (desc . "This procedure is like rationalize in the R7RS. When delta-lower and delta-upper are specified, then the simplest rational between x−|delta-lower| and x+|delta-upper| is returned.
+ When lower-inclusive? is true, the lower bound of the range is inclusive; otherwise, it is exclusive. When upper-inclusive? is true, the upper bound of the range is inclusive; otherwise, it is exclusive. For example, (rationalize x -1 +1 #f #t) covers the range (x−1,x+1]."))
+ ;; Functions returning exact integers
+ ((name . "exact-integer-nth-root")
+  (signature lambda ((exact-integer? k) (exact-integer? n))
+             (values exact-integer? exact-integer?))
+  (desc . "Returns two nonnegative exact integers, s and r such that k=sn+r and k<(s+1)n."))
+ ((name . "exact-integer-log")
+  (signature lambda ((exact-integer? k) (exact-integer? b))
+             (values exact-integer? exact-integer?))
+  (desc . "Returns two nonnegative exact integers, s and r such that k=bs+r and k<bs+1."))
+ ;;  Hyperbolic functions
+ ((group
+   ((name . "sinh")
+    (signature lambda ((complex? z)) complex?))
+   ((name . "cosh")
+    (signature lambda ((complex? z)) complex?))
+   ((name . "tanh")
+    (signature lambda ((complex? z)) complex?)))
+  (desc . "Calculates the value of the hyperbolic function for z."))
+ ((group
+   ((name . "asinh")
+    (signature lambda ((complex? z)) complex?))
+   ((name . "acosh")
+    (signature lambda ((complex? z)) complex?))
+   ((name . "atanh")
+    (signature lambda ((complex? z)) complex?)))
+  (desc . "Calculates the principal value of the inverse hyperbolic function at z."))
+ )
