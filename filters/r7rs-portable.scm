@@ -178,6 +178,7 @@
  ((srfi 161) . #t)
  ((srfi 162) . #t)
  ((srfi 165) . #t)
+ ((srfi 170) . #t)
  ((srfi 180) . #t)
  ((srfi 185) . #t)
  ((srfi 190) . #t)

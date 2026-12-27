@@ -299,7 +299,7 @@
  ;; srfi 167 -- unpopular (TODO?)
  ;; srfi 168 -- unpopular (TODO?)
  ;; srfi 169 -- non-sexrp syntax
- ;; ((srfi 170) . "types/srfi.170.scm") TODO
+ ((srfi 170) . "types/srfi.170.scm")
  ;; ((srfi 171) . "types/srfi.171.scm") TODO
  ;; srfi 172 -- reexports, probably not useful to duplicate
  ;; ((srfi 173) . "types/srfi.173.scm") TODO

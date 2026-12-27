@@ -33,4 +33,9 @@
  (address-family . "Address family flag (SRFI-106)")
  (address-info . "Merged address info flags for socket (SRFI-106)")
  (ip-protocol . "Protocol flag for a socket (SRFI-106)")
- (shutdown-method . "Shutdown method for a socket (SRFI-106)"))
+ (shutdown-method . "Shutdown method for a socket (SRFI-106)")
+ ;; SRFI-170 types
+ ;; Most are likely integers, but exact Scheme type not specified
+ (port-type . "Encoding and input/output type of the port, as used in open-file (SRFI-170)")
+ (buffer-mode . "Buffering type for a port opened by open-file (SRFI-170)")
+ (directory-object . "Opaque object representing a directory to act on with read-directory and close-directory (SRFI-170)"))
