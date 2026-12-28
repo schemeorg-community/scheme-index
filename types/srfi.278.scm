@@ -4,7 +4,7 @@
   (desc . "Returns the complex conjugate of the procedure."))
  ((name . "round-away")
   (signature lambda ((real? x)) integer?)
-  (desc . " Round x to an integer, with ties broken by returning the number greater in absolute value. Equivalent to the IEEE 754-2019 rounding mode roundTiesToAway."))
+  (desc . "Round x to an integer, with ties broken by returning the number greater in absolute value. Equivalent to the IEEE 754-2019 rounding mode roundTiesToAway."))
  ;; Stricter numeric tower
  ((name . "imaginary?")
   (signature lambda (obj) boolean?)
@@ -48,7 +48,7 @@
     (signature lambda ((real? x)) boolean?))
    ((name . "nonzero?")
     ;; (tags predicate)?
-    (signature lambda ((real? x)) boolean?)))
+    (signature lambda ((complex? x)) boolean?)))
   (desc . "These procedures are predicates around zero. They return #t if the number x is an ordered number that is not negative, not positive, and not zero respectively."))
  ;; Extensions to R7RS procedures
  ((group
