@@ -75,6 +75,8 @@
  ((group
    ((name . "owner/unchanged")
     (signature value integer?))
+   ((name . "group/unchanged")
+    (signature value integer?))
    ((name . "set-file-owner")
     (signature lambda ((string? fname) (integer? uid) (integer? gid)) undefined)))
   (desc . "This procedure sets the owner and group of a file specified by supplying the filename. If the uid argument is the constant owner/unchanged, the owner is not changed; if the gid argument is the constant group/unchanged, the group is not changed. Setting file ownership usually requires root privileges. This procedure follows symlinks and changes the files to which they refer. "))
@@ -234,6 +236,7 @@ The maker procedure is called serially on each filename generated. It must retur
   (signature lambda (((or string? integer?) uid/name)) (or #f user-info?))
   (desc . "Return a user-info record giving the recorded information for a particular user. The uid/name argument is either an exact integer user id or a string user name. If uid/name does not identify an existing user, #f is returned; this does not constitute an error situation, and callers must be prepared to handle it."))
  ((name . "user-info?")
+  (tags predicate)
   (signature lambda (obj) boolean?)
   (desc . "Returns #t if obj is a user-info record and #f otherwise."))
  ((group
@@ -260,6 +263,7 @@ The maker procedure is called serially on each filename generated. It must retur
   (desc . "Return a group-info record giving the recorded information for a particular group. The gid/name argument is either an exact integer group id or a string group name. If gid/name does not identify an existing group, #f is returned; this does not constitute an error situation, and callers must be prepared to handle it."))
  ((name . "group-info?")
   (signature lambda (obj) boolean?)
+  (tags predicate)
   (desc . "Returns #t if obj is a group-info record and #f otherwise."))
  ((group
    ((name . "group-info:name")
