@@ -23,13 +23,14 @@ Index file is a list of pairs - where `car` is a symbolic library name, and `cdr
 
 Alternatively, `cdr` might be a string, in which case it's treated as a file path.
 
-``` scheme
+[source,scheme]
+----
 (
     ((scheme base) . "types/scheme.base.scm")
     ((scheme r5rs) . ((file . "types/r5rs.scm")
                       (exclude . (transcript-on transcript-off))))
 )
-```
+----
 
 Each library definition file is a list of entries, where each entry is an association list, using symbols as keys. Each entry either describes a group of identifiers, or a single identifier. 
 
@@ -49,7 +50,8 @@ Group has following properties:
 
 Example of a group
 
-``` scheme
+[source,scheme]
+----
 ((group
   ((name . "input-port?")
    (signature lambda (obj) boolean?)
@@ -67,7 +69,7 @@ Example of a group
    (signature lambda (obj) boolean?)
    (tags pure predicate)))
  (desc . "These procedures return #t if obj is an input port, output port, textual port, binary port, or any kind of port, respectively. Otherwise they return #f."))
-```
+----
 
 Single identifier has following properties:
 
@@ -106,7 +108,7 @@ By convention, `return` names a subsignature of the return value. Useful if the 
 
 |===
 
-== Signature syntax
+== Signature syntax [[signature-syntax]]
 
 === Function
 
@@ -132,7 +134,8 @@ A return type can be one as parameter type described above, plus:
 
 Example signatures:
 
-``` scheme
+[source,scheme]
+----
 ((name . "length+")
  (signature
   case-lambda
@@ -148,7 +151,7 @@ Example signatures:
  (signature lambda ((pair? pair)) (values * *)))
 ((name . "set-car!")
  (signature lambda ((pair? pair) object) undefined))
-```
+----
 
 === Syntax
 
@@ -166,7 +169,8 @@ As a hatch to rendering outside of parens, use `(_append )` form, which concaten
 
 Example signatures:
 
-``` scheme
+[source,scheme]
+----
 ((name . "define")
  (signature
   syntax-rules
@@ -190,7 +194,7 @@ Example signatures:
  (subsigs
   (bindings (pattern ((keyword transformer-spec) ...)))
   (transformer-spec (value transformer-spec))))
-```
+----
 
 === Value
 
@@ -198,7 +202,7 @@ In case of simple value, the format is `(value <type>)`
 
 where type is same as described under functions.
 
-== Faux types
+== Faux types [[faux-types]]
 
 Given dynamic typing nature of Scheme, without inherant introspection, the pragmatic way to define a type is through association to a predicate function that is capable to recognize it.
 This works well for majority of cases, but there are exceptions, and some type names don't name an actual function you can call.
