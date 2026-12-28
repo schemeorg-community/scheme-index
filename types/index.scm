@@ -358,6 +358,7 @@
  ;; ((srfi 275) . "types/srfi.275.scm") TODO
  ;; ((srfi 276) . "types/srfi.276.scm") TODO
  ((srfi 277) . "types/srfi.277.scm")
+ ((srfi 278) . "types/srfi.278.scm")
  ((srfi 282 environment) . "types/srfi.282.environment.scm")
  ((srfi 282 parameter) . "types/srfi.282.parameter.scm")
 
